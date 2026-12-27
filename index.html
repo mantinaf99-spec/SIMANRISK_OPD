@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SIMANRISK v6.8 — Sistem Manajemen Risiko Pemerintah Kabupaten Way Kanan</title>
+  <meta name="description" content="Portal Resmi Sistem Manajemen Risiko &amp; Evaluasi Indeks Manajemen Risiko (MRI) Pemerintah Kabupaten Way Kanan — Inspektorat Daerah." />
+  <meta name="theme-color" content="#0b2a66" />
+
+  <!-- Favicon Resmi Kabupaten Way Kanan -->
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
+
+  <!-- OpenGraph & WhatsApp Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SIMANRISK OPD — Pemerintah Kabupaten Way Kanan" />
+  <meta property="og:description" content="Sistem Manajemen Risiko &amp; Evaluasi MRI Terintegrasi (PP 60/2008 • Perdep BPKP 4/2019 • PerBPKP 5/2021 • Perpres 39/2023)." />
+  <meta property="og:image" content="./og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SIMANRISK OPD — Pemerintah Kabupaten Way Kanan" />
+  <meta name="twitter:description" content="Kelola Risiko, Wujudkan Kinerja yang Lebih Baik — Inspektorat Daerah Kabupaten Way Kanan." />
+  <meta name="twitter:image" content="./og-banner.jpg" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #071436;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+      background: #071436;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at top, #133b8a 0%, #071436 72%);
+      color: #ffffff;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo {
+      width: 72px;
+      height: auto;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+    }
+    .splash-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .splash-title span {
+      color: #fbbf24;
+    }
+    .splash-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      max-width: 340px;
+      line-height: 1.45;
+    }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(255, 255, 255, 0.22);
+      border-top-color: #fbbf24;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin-top: 6px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .btn-fallback {
+      margin-top: 10px;
+      display: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      background: #fbbf24;
+      color: #071436;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.35);
+    }
+    .btn-fallback.show {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen Resmi Kabupaten Way Kanan -->
+  <div id="splash">
+    <img src="./favicon.png" alt="Logo Kabupaten Way Kanan" class="splash-logo" />
+    <div class="splash-title">SIMAN<span>RISK</span> OPD</div>
+    <div class="splash-sub">Memuat Sistem Manajemen Risiko &amp; Evaluasi MRI<br />Pemerintah Kabupaten Way Kanan...</div>
+    <div class="spinner"></div>
+    <a id="direct-link" class="btn-fallback" href="https://script.google.com/macros/s/AKfycbzcddIr6_btfEzHrqh0ljGVYB25h3ApfdWQmw3K067bs0bqrizGpK4sfnvHLOKM-e21/exec" target="_top" rel="noopener">Buka Langsung Aplikasi →</a>
+  </div>
+
+  <!-- Full-Screen Google Apps Script Web App Frame -->
+  <iframe
+    id="app-frame"
+    src="https://script.google.com/macros/s/AKfycbzcddIr6_btfEzHrqh0ljGVYB25h3ApfdWQmw3K067bs0bqrizGpK4sfnvHLOKM-e21/exec"
+    title="SIMANRISK v6.8 — Pemerintah Kabupaten Way Kanan"
+    allow="clipboard-write; fullscreen; camera; geolocation"
+    allowfullscreen
+  ></iframe>
+
+  <script>
+    (function () {
+      var frame = document.getElementById('app-frame');
+      var splash = document.getElementById('splash');
+      var directLink = document.getElementById('direct-link');
+      var loaded = false;
+
+      function hideSplash() {
+        if (loaded) return;
+        loaded = true;
+        if (splash) splash.classList.add('hide');
+      }
+
+      if (frame) {
+        frame.addEventListener('load', function () {
+          setTimeout(hideSplash, 350);
+        });
+      }
+
+      // Jika koneksi lambat > 7 detik, tampilkan tombol buka langsung sebagai cadangan
+      setTimeout(function () {
+        if (!loaded && directLink) {
+          directLink.classList.add('show');
+        }
+      }, 7000);
+    })();
+  </script>
+</body>
+</html>
